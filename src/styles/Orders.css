@@ -1,0 +1,180 @@
+.orders-page {
+  padding: 1.5rem;
+  max-width: 1100px;
+  /* margin: 0 auto; */
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  overflow-x: hidden; /* prevents horizontal scrollbar */
+}
+
+.orders-title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #6a0dad;
+  text-align: center;
+  font-weight: 700;
+}
+
+.orders-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Each order card */
+.order-card {
+  background: linear-gradient(145deg, #ffffff, #f7f4fb);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+  flex: 1 1 calc(33.33% - 1rem); /* three cards per row by default */
+  max-width: 400px; /* prevent too wide cards */
+  min-width: 280px; /* prevent too small */
+  overflow: hidden;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.order-card h3 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.order-card h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #6a0dad;
+  border-bottom: 2px solid #e0d4f1;
+  padding-bottom: 3px;
+}
+
+/* Items in each order */
+.order-items {
+  display: flex;
+  flex-wrap: wrap;       /* allows items to wrap to next line */
+  gap: 0.6rem;           /* space between items */
+  margin-top: 1rem;
+  box-sizing: border-box;
+  width: 100%;           /* ensure it never exceeds the card */
+}
+
+.order-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  background: #fff;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border-left: 4px solid #6a0dad;
+  flex: 1 1 calc(50% - 0.6rem);  /* two items per row */
+  min-width: 0;                  /* important to prevent overflow */
+  box-sizing: border-box;
+  word-wrap: break-word;          /* prevent long text overflow */
+}
+.order-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+.order-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.item-details h5 {
+  margin: 0;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.item-details p {
+  margin: 2px 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Sections */
+.shipping-info, .payment-info, .order-summary {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f3eff9;
+  border-radius: 10px;
+  box-shadow: inset 0 0 10px rgba(106, 13, 173, 0.05);
+}
+
+.shipping-info p, .payment-info p, .order-summary p {
+  margin: 0.3rem 0;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Buttons */
+.browse-btn {
+  margin-top: 1rem;
+  background: #6a0dad;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.browse-btn:hover {
+  background: #4b0070;
+  transform: translateY(-2px);
+}
+
+.empty-orders {
+  text-align: center;
+  margin-top: 4rem;
+  color: #6a0dad;
+}
+
+/* Responsive Breakpoints */
+@media screen and (max-width: 1200px) {
+  .order-card {
+    flex: 1 1 calc(45% - 1rem); /* two cards per row */
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .order-card {
+    flex: 1 1 calc(100% - 1rem); /* one card per row */
+  }
+
+  .order-item {
+    flex: 1 1 100%; /* one item per row inside card */
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .order-card {
+    padding: 1.2rem;
+  }
+
+  .order-item img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .item-details h5 {
+    font-size: 0.85rem;
+  }
+
+  .item-details p {
+    font-size: 0.8rem;
+  }
+}

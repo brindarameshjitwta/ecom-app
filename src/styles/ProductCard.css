@@ -1,0 +1,238 @@
+/* ---------------- PRODUCT CARD RESPONSIVENESS ---------------- */
+
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.wishlist:hover {
+  transform: scale(1.2);
+}
+
+.wishlist.active {
+  color: red;
+}
+
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Discount Badge */
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #b497e7;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 5px;
+  z-index: 2; /* 👈 ensures it's above the image */
+}
+
+/* Image Container */
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f1fb;
+  overflow: hidden;
+  z-index: 1; /* 👈 lower than badge */
+}
+
+
+.image-container img {
+  width: 100%;       /* full width of container */
+  height: 100%;      /* full height of container */
+  object-fit: contain; /* scale properly without distortion */
+  transition: transform 0.3s;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+/* Tablets (≤ 1024px) */
+@media (max-width: 1024px) {
+  .image-container {
+    height: 180px;
+  }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  .image-container {
+    height: 160px;
+  }
+}
+
+/* Extra small phones (≤ 480px) */
+@media (max-width: 480px) {
+  .image-container {
+    height: 140px;
+  }
+}
+
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Wishlist Heart */
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.2rem;
+  color: #7d5ba6;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+.wishlist:hover {
+  color: #9d4edd;
+  transform: scale(1.2);
+}
+
+/* Product Info */
+.product-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.product-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  height: 40px;
+  overflow: hidden;
+}
+
+/* Ratings */
+.rating {
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star {
+  color: #ccc;
+}
+
+.star.filled {
+  color: #c77dff;
+}
+
+.reviews {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* Pricing */
+.price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4b2e83;
+}
+
+.old-price {
+  font-weight: 400;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+/* Add to Cart Button */
+.add-cart {
+  margin-top: auto;
+  padding: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #b497e7, #d8b7dd, #f6d6eb); 
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-cart:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+}
+
+/* ---------------- RESPONSIVENESS FOR PRODUCT CARDS ---------------- */
+
+/* Tablets (≤ 1024px) */
+@media (max-width: 1024px) {
+  .image-container {
+    height: 180px;
+  }
+
+  .product-info h3 {
+    font-size: 0.9rem;
+    height: auto;
+  }
+
+  .add-cart {
+    padding: 8px 0;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  .image-container {
+    height: 160px;
+  }
+
+  .product-info h3 {
+    font-size: 0.85rem;
+  }
+
+  .add-cart {
+    padding: 7px 0;
+    font-size: 0.85rem;
+  }
+}
+
+/* Extra small phones (≤ 480px) */
+@media (max-width: 480px) {
+  .image-container {
+    height: 140px;
+  }
+
+  .product-info h3 {
+    font-size: 0.8rem;
+  }
+
+  .add-cart {
+    padding: 6px 0;
+    font-size: 0.8rem;
+  }
+}

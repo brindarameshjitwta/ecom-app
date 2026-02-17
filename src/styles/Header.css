@@ -1,0 +1,270 @@
+/* Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Header Base */
+.header {
+  width: 100%;
+  background: #d9c7f6; /* soft purple background */
+  color: #2c2c2c;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transition: background 0.5s ease;
+}
+
+/* Top Navbar */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.5rem;
+  gap: 1rem;
+}
+
+/* Logo */
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #4b3c9d; /* light indigo */
+  transition: color 0.3s, transform 0.3s;
+}
+.logo:hover {
+  color: #7a5fc0; /* medium lavender */
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.cart {
+  position: relative; /* container for badge */
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  background: purple;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+/* Handle double-digit numbers gracefully */
+.cart-badge[data-count]:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]):not([data-count="6"]):not([data-count="7"]):not([data-count="8"]):not([data-count="9"]) {
+  min-width: 18px;
+  padding: 1px 5px;
+}
+
+
+
+/* Adjust badge for very small screens */
+@media (max-width: 500px) {
+  .cart-badge {
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+    padding: 0 4px;
+  }
+}
+
+
+/* Search Bar */
+.search-bar {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  border-radius: 25px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: box-shadow 0.3s;
+}
+.search-bar:focus-within {
+  box-shadow: 0 4px 15px rgba(123, 97, 192, 0.3);
+}
+.search-bar input {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: #4b3c9d;
+}
+.search-bar input::placeholder {
+  color: #7a5fc0;
+}
+.search-bar button {
+  background: #9b7ede;
+  border: none;
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.search-bar button:hover {
+  background: #7a5fc0;
+  transform: scale(1.1);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.action-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+}
+
+.action-link:hover {
+  color: #6a0dad; /* purple hover */
+}
+
+.actions .profile,
+.actions .cart {
+  cursor: pointer;
+  font-weight: 500;
+  color: #4b3c9d;
+  transition: transform 0.3s, color 0.3s;
+}
+.actions .profile:hover,
+.actions .cart:hover {
+  color: #7a5fc0;
+  transform: translateY(-3px);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #4b3c9d;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  background: #e5d8fa; /* soft pale purple */
+  padding: 2rem 1.5rem;
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  transform: translateY(-200%);
+  transition: transform 0.3s ease;
+}
+.mobile-menu.show {
+  display: flex;
+  transform: translateY(0);
+}
+.mobile-menu a {
+  color: #4b3c9d;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover {
+  color: #7a5fc0;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .search-bar,
+  .actions {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* Remove underline from all links inside header */
+.header a,
+.header .cart a,
+.header .profile a,
+.mobile-menu a {
+  text-decoration: none; /* remove underline */
+  color: inherit;        /* keep the text color */
+}
+
+/* Optional: Add hover effect */
+.header a:hover {
+  color: #8e44ad; /* example hover color */
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-left: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(147, 51, 234, 0.4);
+}
+/* Mobile Logout Button */
+.mobile-logout-btn {
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 80%;          /* full width in mobile menu */
+  text-align: center;    /* center text */
+  margin-top: 1rem;      /* spacing from other links */
+}
+
+.mobile-logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(147, 51, 234, 0.4);
+  background: linear-gradient(135deg, #7e22ce, #9333ea);
+}

@@ -1,0 +1,263 @@
+/* Container for the whole profile page */
+.profile-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 15px;
+  font-family: "Poppins", sans-serif;
+  flex-wrap: wrap;
+}
+
+/* Left Section: User Card */
+.profile-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.user-card {
+  text-align: center;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  padding: 2rem 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.user-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid #6a0dad;
+}
+
+.user-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.user-card p {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* Right Section: Form */
+.profile-right {
+  flex: 2;
+  background: #fff;
+  padding: 25px 20px; /* reduce padding for mobile */
+  border-radius: 15px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  min-width: 280px;
+  width: 100%;
+  box-sizing: border-box; /* important to prevent overflow */
+}
+
+/* Page title */
+.profile-right h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #333;
+}
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+
+.step-indicator div {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-bottom: 3px solid #ddd;
+  color: #888;
+  transition: all 0.3s ease;
+  margin-bottom: 5px;
+}
+
+.step-indicator div.active {
+  color: #6a0dad;
+  border-bottom: 3px solid #6a0dad;
+}
+
+/* Form Inputs */
+.profile-form input,
+.profile-form textarea {
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+  box-sizing: border-box; /* ensures padding doesn’t break width */
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+  border-color: #6a0dad;
+  outline: none;
+  background-color: #fff;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Error Messages */
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: -8px;
+  display: block;
+}
+
+/* Form Navigation Buttons */
+.form-nav {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.next-btn,
+.prev-btn,
+.save-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.next-btn {
+  background: #6a0dad;
+  color: white;
+}
+
+.prev-btn {
+  background: #ddd;
+  color: #333;
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.next-btn:hover {
+  background: #520a9e;
+}
+
+.prev-btn:hover {
+  background: #bbb;
+}
+
+.save-btn:hover {
+  background: #1e7e34;
+}
+
+/* Confirmation Message */
+.confirmation-message {
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  background-color: #eafaf1;
+  color: #28a745;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .profile-container {
+    gap: 1.5rem;
+  }
+}
+/* Responsive Fixes */
+@media (max-width: 768px) {
+  .profile-container {
+    flex-direction: column;
+    padding: 0 10px;
+  }
+
+  .profile-left,
+  .profile-right {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .profile-right {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-right {
+    padding: 15px 10px;
+  }
+
+  .profile-form input,
+  .profile-form textarea {
+    padding: 10px;
+  }
+
+  .form-nav {
+    flex-direction: column;
+    gap: 12px;
+  }}
+
+  .image-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+}
+
+
+
+.edit-image-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #6a0dad;
+  color: white;
+  border-radius: 50%;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;}
